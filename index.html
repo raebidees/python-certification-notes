@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <body>
+<h1>BLOCK #1</h1>
 <h1>Understanding fundamental concepts</h1>
 <p>1. A language is a means (and a tool) for expressing and recording thoughts.</p>
 <p>2. A natural language is a language people use to communicate with each other in everyday life. English, Russian, German, Swahili, and Hindi are examples of natural languages.</p>
@@ -245,4 +246,47 @@ counter = stages = 0
  For example, these two lines contain comments:<br>
 # This is a line which is completely ignored by the Python interpreter.<br>
 result = True # only part of this line is a comment</p>
+<br>
+
+
+
+
+
+
+
+ 
+<h1>Basic Input/Output</h1>
+<p>1. The input() function is used to interact with the user, allowing them to suspend program execution and to enter a sequence (including an empty one) of characters, which is the function's result.</p>
+<p>2. If the user presses <Enter> while providing no other input, the input() function returns an empty string as a result.<br>
+For example, the name variable is assigned with a string inputted by the user:<br>
+name = input()</p>
+<p>3. The input() function accepts an optional argument which is a string; the argument is printed on the screen before the actual input begins.<br>
+For example, the user is prompted to input the name:<br>
+name = input('What is your name?')</p>
+<p>4. To convert the user's input into an integer number, the int() function can be used.</p>
+<p>5. An operation during which the data changes its type is called type casting.<br>
+For example, the user is asked to input a year of birth. The input is converted into an integer number and assigned to the b_year variable:<br>
+b_year = int(input('What is your year of birth?'))</p>
+<p>6. To convert the user's input into a float number, the float() function can be used.<br>
+For example, the user is asked to input a height measured in meters. The input is converted into a float number and assigned to the m_stature variable:<br>
+m_stature = float(input('What is your height in meters?'))</p>
+<p>7. If the int() or float() is not able to perform the conversion due to the incorrect contents of the user's input, the ValueError exception is raised.</p>
+<p>8. Unless otherwise specified, the printed values are separated by single spaces.<br>
+For example, the following snippet sends 1 2 3 to the screen:<br>
+print(1, 2, 3)</p>
+<p>9. If the invocation makes use of the sep keyword parameter, the parameter's value (even when it's empty) is used to separate outputted values instead of spaces.<br>
+For example, the following snippet sends 1*2*3 to the screen:<br>
+print(1, 2, 3, sep='*')</p>
+<p>10. Unless otherwise specified, each print() function invocation sends the newline character to the screen before its completion, therefore each print() function's output starts on a new line.<br>
+For example, the following snippet produces two lines of output on the screen:<br>
+print('Alpha')<br>
+print('Bravo')</p>
+<p>11. If the invocation makes use of the end keyword parameter, the parameter's value is (even when it's empty) used to complete the output instead of the newline.<br>
+For example, the following snippet produces one line of output on the screen:<br>
+print('Alpha', end='')<br>
+print('Bravo')</p>
+<p>12. The end and sep parameters can be used together.<br>
+For example, the following snippet produces one line of asterisk-separated letters:<br>
+print('A', 'B', sep='*', end='*')<br>
+print('C')</p>
 </body>
