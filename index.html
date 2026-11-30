@@ -166,4 +166,52 @@ evaluates to 256 (2^8), not to 64 (4^3) – this is right-sided binding.</p>
 <p>Relational operators compare their arguments to diagnose the relationship between them, and always return a Boolean value indicating the comparison result.</p>
 <img src="https://github.com/raebidees/python-certification-notes/blob/main/pictures/Screenshot%202026-11-30%2012.30.19%20PM.png?raw=true" width=auto height=auto>
 <p>for the sake of finding this using like,,, ctrl f im gunna... == != > >= and pretend the other one is there ok thanks bye</p>
+<br>
+
+
+
+
+
+
+
+ 
+<h1>Variables</h1>
+<p>1. A variable is a named container able to store data.</p>
+<p>2. A variable's name can consist of:<br>
+  * letters (including non-Latin ones)<br>
+  * digits<br>
+  * underscores (_)<br>
+and must start with a letter (note: underscores count as letters). Upper- and lower-case letters are treated as different.</p>
+<p>3. Variable names which start with underscores play a specific role in Python – don't use them unless you know what you're doing.</p>
+<p>4. Variable names are not limited in length.</p>
+<p>5. The name of the variable must not be any of Python's keywords (also known as reserved words). The complete list of Python 3.8 keywords looks as follows:<br>
+'False', 'None', 'True', 'and', 'as', <br>
+'assert', 'async', 'await', 'break', 'class', <br>
+'continue', 'def', 'del', 'elif', 'else', <br>
+'except', 'finally', 'for', 'from', 'global', <br>
+'if', 'import', 'in', 'is', 'lambda', <br>
+'nonlocal', 'not', 'or', 'pass', 'raise', <br>
+'return', 'try', 'while', 'with', 'yield'<br>
+* Note: Python 3.9 introduced a new keyword, __peg_parser__, which is an easter egg related to the rollout of a new PEG parser for CPython. You can read more about this in PEP 617. The keyword will most probably be removed in Python 3.10.</p>
+<p>6. These are some legal, but not necessarily the best, Python variable names:<br>
+  * i<br>
+  * counter_2<br>
+  * _<br>
+  * Tax22</p>
+<p>7. The assignment operator = is designed to assign a value to a variable:<br>
+variable = expression<br>
+ <br>
+For example:<br>
+counter = 0<br>
+pi2 = 3.1415 ** 2<br>
+ <br>
+or – when more than one variable is assigned with the same value:<br>
+variable_1 = variable_2 = ... = expression<br>
+<br>
+For example:<br>
+counter = stages = 0
+</p>
+<p>8. A variable must be assigned (defined) before its first use – using a variable without prior definition (assignment) raises the NameError exception.</p>
+<p>9. Python is a dynamically typed language, which means that a variable can freely change its type according to the last assignment it took part in.</p>
+<p>10. There are some short-cut (compound) operators which simplify certain kinds of assignments.</p>
 </body>
