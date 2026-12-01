@@ -456,4 +456,195 @@ while i < 3:<br>
     print(i, end=' ')<br>
 else:<br>
     print('FINISHED')</p>
+<br>
+<br>
+<br>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+<h1>BLOCK #3</h1>
+<h1>Lists</h1>
+<p>1. A list is a data aggregate that contains a certain number (including zero) of elements of any type.</p>
+<p>2. Lists are sequences – they can be iterated, and the order of the elements is established.</p>
+<p>3. Lists are mutable – their contents may be changed.</p>
+<p>4. Lists can be initialized with list literals. For example, these two assignments instantiate two lists – the former is empty, while the latter contains three elements:<br>
+empty_list = []<br>
+three_elements = [1, 'two', False]</p>
+<p>5. The number of elements contained in the list can be determined by the len() function. For example, the following snippet prints 3 to the screen:<br>
+print(len(['a', 'b', 'c'])</p>
+<p>6. Any of the list's elements can be accessed using indexing. List elements are indexed by integer numbers starting from zero. Therefore, the first list element's index is 0 while the last element's index is equal to the list length minus 1. Using indices that are not integers raises the TypeError exception. For example, the following snippet prints a b c 0 1 2 to the screen:<br>
+the_list = ['a', 'b', 'c']<br>
+counter = 0<br>
+for ix in range(len(the_list)):<br>
+    print(the_list[ix], end=' ')<br>
+    the_list[ix] = counter<br>
+    counter += 1<br>
+for ix in range(len(the_list)):<br>
+    print(the_list[ix], end=' ')</p>
+<p>7. The list elements can be indexed with negative numbers, too. In this case, -1 accesses the last element of the list, and -2 accesses the one before the last, and so on. The alternative first list element's index is -len(list).</p>
+<p>8. An attempt to access a non-existent list element (when the index goes out of the permissible range) raises the IndexError exception.</p>
+<p>9. A slice is a means by which the programmer can create a new list using a part of the already existing list.</p>
+<p>10. The most general slice looks as follows:<br>
+the_list[from:to:step]<br>
+and selects those elements whose indices start at from, don't exceed to, and change with step. For example, the following snippet prints ['b', 'd'] to the screen:<br>
+print((1,2,3)[4:5])</p>
+<p>11. The following assumptions are made regarding the slices:<br>
+the_list[from:to] is equivalent to the_list[from:to:1]<br>
+the_list[:to] is equivalent to the_list[0:to]<br>
+the_list[from:] is equivalent to the_list[from:len(the_list)-1]<br>
+the_list[:] is equivalent to the_list[0:len(the_list)-1]</p>
+<p>12. Slices – like indices – can take negative values. For example, the following snippet prints [1,2] to the screen:<br>
+the_list = [0, 1, 2, 3]<br>
+print(the_list[-3:-1])</p>
+<br>
+
+
+
+
+
+
+
+ 
+<h1>Lists and strings</h1>
+<p>1. If any of the slice's indices exceeds the allowable range, no exception is raised, and the non-existent elements are not taken into consideration. Therefore, it is possible that the resulting slice is an empty list.</p>
+<p>2. Assigning a list to a list does not copy elements. Such an assignment results in a situation when more than one name identifies the same data aggregate.<br>
+For example, the following snippet prints True to the screen:<br>
+list_a = [1]<br>
+list_b = list_a<br>
+list_b[0] = 0<br>
+print(list_a[0] == list_b[0])<br>
+As the slice is a copy of the source list, the following snippet prints False to the screen:<br>
+list_a = [1]<br>
+list_b = list_a[:]<br>
+list_b[0] = 0<br>
+print(list_a[0] == list_b[0])</p>
+<p>3. The .append(element) method can be used to append an element to the end of an existing list. For example, the following snippet outputs [1] to the screen:<br>
+the_list = []<br>
+the_list.append(1)<br>
+print(the_list)</p>
+<p>4. The .insert(at_index, element) method can be used to insert the element at the at_index of the existing list. For example, the following snippet outputs [2, 1] to the screen:<br>
+the_list = [1]<br>
+the_list.insert(0, 2)<br>
+print(the_list)</p>
+<p>5. The del the_list[index] instruction can be used to remove any of the existing list elements. For example, the following snippet prints [] to the screen:<br>
+the_list = [1]<br>
+del the_list[0]<br>
+print(the_list)</p>
+<p>6. The in and not in operators can check whether any value is contained inside the list or not. For example, the following snippet prints True False to the screen:<br>
+the_list = [1, 'a']<br>
+print('a' in the_list, 1 not in the_list)</p>
+<p>7. Lists can be iterated through (traversed) by the for loop, which allows the programmer to scan all their elements without the use of explicit indexing. For example, the following snippet prints 1 2 3 to the screen:<br>
+the_list = [1,2,3]<br>
+for element in the_list:<br>
+    print(element, end=' ')</p>
+<p>8. List comprehension allows the programmer to construct lists in a compact way. For example, the following snippet prints [1,2,3] to the screen:<br>
+the_list = [x for x in range(1,4)]<br>
+print(the_list)</p>
+<p>9. Strings, like lists, are sequences, and in many contexts they behave like lists, especially when they are indexed and sliced or are arguments of the len() function.</p>
+<p>10. The in and not in operators can be applied to strings to check if any string is a part of another string. An empty string is considered a part of any string, including an empty one.</p>
+<p>11. Strings are immutable and their contents cannot be changed.</p>
+<br>
+
+
+
+
+
+
+
+ 
+<h1>Tuples</h1>
+<p>1. A tuple, like a list, is a data aggregate that contains a certain number (including zero) of elements of any type. Tuples, like lists, are sequences, but they are immutable. You're not allowed to change any of the tuple elements, or add a new element, or remove an existing element. Attempting to break this rule will raise the TypeError exception.</p>
+<p>2. Tuples can be initialized with tuple literals. For example, these assignments instantiate three tuples – one empty, one one-element, and one two-element:<br>
+empty_tuple = () # tuple() has the same meaning<br>
+one_element_tuple = tuple(1) # must not be replaced with (1)!<br>
+one_element_tuple = 1, # the same effect as above<br>
+two_element_tuple = (1, 2.5)<br>
+two_element_tuple = 1, 2.5 # the same effect as above</p>
+<p>3. The number of elements contained in the tuple can be determined by the len() function. For example, the following snippet prints 4 to the screen:<br>
+print(len((1, 2.2, '3', True))<br>
+Note the inner pair of parentheses – they cannot be omitted, as it will cause the tuple to be replaced with four independent values and will cause an error.</p>
+<p>4. Any of the tuple's elements can be accessed using indexing, which works in the same manner as in lists, including slicing.</p>
+<p>5. An attempt to access a non-existent tuple element raises the IndexError exception.</p>
+<p>6. If any of the slice's indices exceeds the permissible range, no exception is raised, and the non-existent elements are not taken into consideration. Therefore, the resulting slice may be an empty tuple. For example, the following snippet outputs () to the screen:<br>
+print((1,2,3)[4:5])</p>
+<p>7. The in and not in operators can check whether or not any value is contained inside the tuple.</p>
+<p>8. Tuples can be iterated through (traversed) by the for loop, like lists.</p>
+<p>9. The + operator joins tuples together.</p>
+<p>10. The * operator multiplies tuples, just like lists.</p>
+<br>
+
+
+
+
+
+
+
+ 
+<h1>Dictionaries</h1>
+<p>1. A dictionary is a data aggregate that gathers pairs of values. The first element in each pair is called the key, and the second one is called the value. Both keys and values can be of any type.</p>
+<p>2. Dictionaries are mutable but are not sequences – the order of pairs is imposed by the order in which the keys are entered into the dictionary.</p>
+<p>3. Dictionaries can be initialized with dictionary literals. For example, these assignments instantiate two dictionaries – one empty and one containing two key:value pairs:<br>
+empty_dictionary = {}<br>
+phone_directory = {'Emergency': 911, 'Speaking Clock': 767}</p>
+<p>4. Accessing a dictionary's value requires the use of its key. For example, the following line outputs 911 to the screen:<br>
+print(phone_directory['Emergency'])</p>
+<p>5. An attempt to access an element whose key is absent in the dictionary raises the KeyError exception.</p>
+<p>6. The in and not in operators can be used to check whether a certain key exists in the dictionary. For example, the following line prints True False to the screen:<br>
+print('Emergency' in phone_directory, 'White House' in phone_directory)</p>
+<p>7. The len() function returns the number of pairs contained in the directory. For example, the following line outputs 0 to the screen:<br>
+print(len(empty_directory))</p>
+<p>8. Changing a value of the existing key is done by an assignment. For example, the following snippet outputs False to the screen:<br>
+attendance = {'Bob': True}<br>
+attendance['Bob'] = False<br>
+print(attendance['Bob'])</p>
+<p>9. Adding a new pair to the dictionary resembles a regular assignment. For example, the following snippet outputs 2 to the screen:<br>
+domains = {'au': 'Australia'}<br>
+domains['at'] = 'Austria'<br>
+print(len(domains))</p>
+<p>10. Removing a pair from a dictionary is done with the del instruction. For example, the following snippet outputs 0 to the screen:<br>
+currencies = {'USD': 'United States dollar'}<br>
+del currencies['USD']<br>
+print(len(currencies))</p>
+<p>11. When iterated through by the for loop, the dictionary displays only its keys. For example, the following snippet outputs A B to the screen:<br>
+phonetic = {'A': 'Alpha', 'B': 'Bravo'}<br>
+for key in phonetic:<br>
+    print(key, end=' ')</p>
+<p>12. The .keys() method returns a list of keys contained in the dictionary. For example, the following snippet outputs A B to the screen:<br>
+phonetic = {'A': 'Alpha', 'B': 'Bravo'}<br>
+for key in phonetic.keys():<br>
+    print(key, end=' ')</p>
+<p>13. The .values() method returns a list of values contained in the dictionary. For example, the following snippet outputs Alpha Bravo to the screen:<br>
+phonetic = {'A': 'Alpha', 'B': 'Bravo'}<br>
+for value in phonetic.values():<br>
+    print(value, end=' ')</p>
+<p>14. The .items() method returns a list of two-element tuples, each filled with key:value pairs. For example, the following snippet outputs ('A', 'Alpha') ('B', 'Bravo') to the screen:<br>
+phonetic = {'A': 'Alpha', 'B': 'Bravo'}<br>
+for item in phonetic.items():<br>
+    print(item, end=' ')</p>
 </body>
