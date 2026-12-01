@@ -289,4 +289,171 @@ print('Bravo')</p>
 For example, the following snippet produces one line of asterisk-separated letters:<br>
 print('A', 'B', sep='*', end='*')<br>
 print('C')</p>
+<br>
+<br>
+<br>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+<h1>BLOCK #2</h1>
+<h1>Conditional statements</h1>
+<p>1. The conditional statement (the if statement) is a means allowing the programmer to branch the execution path and to execute (or not) selected instructions when a certain condition is met (or not).</p>
+<p>2. The basic form of the if statement looks as follows:<br>
+if condition:<br>
+instructions</p>
+<p>3. The condition is an expression – if it evaluates to True, or to a non-zero numeric value, or to a non-empty string and is not None, it is fulfilled (met), and the nested instructions placed after the if are executed.</p>
+<p>4. When the condition is not met, these instructions are skipped.</p>
+<p>5. When there is only one instruction that should be executed conditionally, the instruction can be written in the following form:<br>
+if condition: instruction</p>
+<p>6. For example, the following snippet prints TRUE to the screen:<br>
+counter = 1<br>
+if counter > 0:<br>
+    print('TRUE')</p>
+<p>7. The empty instruction denoted by the pass keyword can be used to indicate that no action should be performed in the specific context. As the if instruction syntax insists that there should be at least one statement after it, the following snippet does not affect program execution:<br>
+if condition:<br>
+    pass</p>
+<p>8. It is suggested to use one tabulation character to make one indent level in Python code, while the recommended tab size (settable in virtually all code editors) is 4.</p>
+<p>9. The else branch can be used to specify a part of the code that should be executed when the condition is not met:<br>
+if condition:<br>
+    instructions<br>
+else:<br>
+    instructions</p>
+<p>10. For example, the following snippet prints TRUE when the counter variable is greater than zero, and FALSE otherwise:<br>
+if counter > 0:<br>
+    print('TRUE')<br>
+else:<br>
+    print('FALSE')</p>
+<p>11. To check more than one condition within one conditional block, the elif branch or branches may be employed. In that case, not more than one if/elif branch can be executed. The else branch is optional, and must be the last branch.</p>
+<p>12. For example, the following snippet prints PLUS when the counter variable is greater than zero, MINUS when it's less than zero, and ZERO when it's equal to zero:<br>
+if counter > 0:<br>
+    print('PLUS')<br>
+elif counter < 0:<br>
+    print('MINUS')<br>
+else:<br>
+    print('ZERO')</p>
+<br>
+
+
+
+
+
+
+
+ 
+<h1>Loops</h1>
+<p>1. The while loop statement is a means allowing the programmer to repeat the execution of the selected part of the code as long the specified condition is true. The condition is checked before the loop's first turn, and therefore the loop's body may not even be executed once.</p>
+<p>2. The basic form of the while statement looks as follows:<br>
+while condition:<br>
+    instructions</p>
+<p>3. The condition is an expression – as long it evaluates to True, or to a non-zero numeric value, or to a non-empty string, it is fulfilled (met) and is not None, the nested instructions placed after the while are executed.</p>
+<p>4. When the condition is not met, these instructions are skipped.<br>
+For example, the following snippet prints TRUE twice to the screen:<br>
+counter = 2<br>
+while counter > 0:<br>
+    print('TRUE')<br>
+    counter -= 1</p>
+<p>5. The else branch can be used to specify a part of the code that should be executed when the loop’s condition is not met:<br>
+while condition:<br>
+    instructions<br>
+else:<br>
+    instructions<br>
+For example, the following snippet prints TRUE FALSE to the screen:<br>
+counter = 1<br>
+while counter > 0:<br>
+    print('TRUE', end=' ')<br>
+    counter -= 1<br>
+else:<br>
+    print('FALSE')</p>
+<p>6. If the condition is met at the beginning of the loop and there is no chance that the condition value has changed inside the body of the loop, the execution enters an infinite loop which cannot be broken without the user's intervention, for example by pressing the Ctrl-C (Ctrl-Break) key combination.<br>
+For example, the following snippet infinitely prints TRUE to the screen:<br>
+while True:<br>
+    print('TRUE', end=' ')</p>
+<p>7. The for loop statement is a means allowing the programmer to repeat the execution of the selected part of the code when the number of repetitions can be determined in advance. The for statement uses a dedicated variable called a control variable, whose subsequent values reflect the status of the iteration.</p>
+<p>8. The basic form of the for statement looks as follows:<br>
+for control_variable in range(from, to, step):<br>
+    instructions</p>
+<p>9. The range() function is a generator responsible for the creation of a series of values starting from from and ending before reaching to, incrementing the current value by step.</p>
+<p>10. The invocation range(i,j) is the equivalent of range(i, j, 1)</p>
+<p>11. The invocation range(i) is the equivalent of range(0, i)<br>
+For example, the following snippet prints 0,1,2, to the screen:<br>
+for i in range(3):<br>
+    print(i, end=',')<br>
+For example, the following snippet prints 2 1 0 to the screen:<br>
+for i in range(2, -1, -1):<br>
+    print(i, end=' ')</p>
+<p>12. The else branch can be used to specify a part of the code that should be executed when the loop's body is not entered, which may happen when the range being iterated is empty or when all the range's values have already been consumed.<br>
+For example, the following snippet prints 0 1 2 FINISHED to the screen:<br>
+for i in range(3):<br>
+    print(i, end=' ')<br>
+else:<br>
+    print('FINISHED')<br>
+For example, the following snippet prints FINISHED to the screen:<br>
+for i in range(1,1):<br>
+    print(i, end=' ')<br>
+else:<br>
+    print('FINISHED')</p>
+<p>13. The break statement can be used inside the loop's body only, and causes immediate termination of the loop's code. If the loop is equipped with the else branch, it is omitted.<br>
+For example, these two snippets print 0 1 to the screen:<br>
+# break inside for<br>
+for i in range(3):<br>
+    if i == 2:<br>
+        break<br>
+    print(i, end=' ')<br>
+else:<br>
+    print('FINISHED')<br>
+ <br>
+# break inside while<br>
+ i = 0<br>
+while True:<br>
+    print(i, end=' ')<br>
+    i += 1<br>
+    if i == 2:<br>
+        break<br>
+else:<br>
+    print('FINISHED')</p>
+<p>14. The continue statement can be used inside the loop's body only, and causes an immediate transition to the next iteration of the for loop, or to the while loop's condition check.<br>
+For example, these two snippets print 0 2 FINISHED to the screen:<br>
+# continue inside for<br>
+for i in range(4):<br>
+    if i % 2 == 1:<br>
+        continue<br>
+    print(i, end=' ')<br>
+else:<br>
+    print('FINISHED')<br>
+<br>
+# continue inside while<br>
+i = -1<br>
+while i < 3:<br>
+    i += 1<br>
+    if i % 2 != 0:<br>
+        continue<br>
+    print(i, end=' ')<br>
+else:<br>
+    print('FINISHED')</p>
 </body>
